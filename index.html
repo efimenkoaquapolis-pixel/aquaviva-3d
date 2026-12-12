@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Aquaviva LX STP100M в AR</title>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 <style>
@@ -11,7 +12,7 @@ model-viewer{width:100%;height:100%;background:radial-gradient(120% 90% at 50% 4
 header{position:absolute;top:0;left:0;right:0;padding:16px 16px 0;pointer-events:none}
 h1{margin:0;font-size:22px;line-height:1.15}
 header p{margin:4px 0 0;color:#5b6268;font-size:14px}
-.ar{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);border:0;border-radius:28px;background:#ff6a00;color:#fff;font-family:inherit;font-weight:600;font-size:17px;line-height:1;padding:16px 28px;box-shadow:0 6px 18px #0003;cursor:pointer}
+.ar{position:absolute;text-decoration:none;text-align:center;white-space:nowrap;left:50%;bottom:28px;transform:translateX(-50%);border:0;border-radius:28px;background:#ff6a00;color:#fff;font-family:inherit;font-weight:600;font-size:17px;line-height:1;padding:16px 28px;box-shadow:0 6px 18px #0003;cursor:pointer}
 #note{position:absolute;left:16px;right:16px;bottom:28px;margin:0;text-align:center;color:#5b6268;font-size:14px}
 </style>
 </head>
@@ -27,10 +28,18 @@ header p{margin:4px 0 0;color:#5b6268;font-size:14px}
   <h1>Aquaviva LX STP100M</h1>
   <p>Насос в натуральную величину: 465 × 234 × 160 мм</p>
 </header>
+<a id="chrome" class="ar" hidden href="intent://efimenkoaquapolis-pixel.github.io/aquaviva-3d/#Intent;scheme=https;package=com.android.chrome;end">Открыть в Chrome для AR</a>
 <p id="note" hidden>Откройте эту страницу на телефоне в Chrome или Safari, чтобы поставить насос в комнату.</p>
 <script>
 const mv = document.getElementById('mv');
-mv.addEventListener('load', () => { if (!mv.canActivateAR) document.getElementById('note').hidden = false; });
+const ua = navigator.userAgent;
+/* AR on Android starts through Google's viewer, which only Chrome can launch reliably */
+if (/Android/i.test(ua) && /SamsungBrowser|; wv\)|Telegram|Viber|FBAN|FBAV|Instagram|OPR\/|Firefox/i.test(ua)) {
+  mv.removeAttribute('ar');
+  document.getElementById('chrome').hidden = false;
+} else {
+  mv.addEventListener('load', () => { if (!mv.canActivateAR) document.getElementById('note').hidden = false; });
+}
 </script>
 </body>
 </html>
